@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Dashboard</title>
+
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+
+<body>
+  	<div class="container">
+    <!-- Tab Menu -->
+    <div class="sidebar">
+      	<header>IOT</header>
+      	<ul>
+			<li class="button" onclick="showPanel(0)">Dashboard</li>
+			<li class="button" onclick="showPanel(1)">Introduction</li>
+			<li class="button" onclick="showPanel(2)">Sensor Log</li>
+			<li class="button" onclick="showPanel(3)">Action Log</li>
+      	</ul>
+    </div>
+    <div class="tabScreen">
+      	<!-- Tab Dashboard -->
+		<div class="dashboard">
+			<div class="monitor_sensor">
+			<div class="humidity" id="humidity">
+				<div>Độ Ẩm (%)</div>
+				<div id="humi" style="font-size: 20px; font-weight: bold;"></div>
+			</div>
+			<div class="temperature" id="temperature">
+				<div>Nhiệt Độ (Độ)</div>
+				<div id="temp" style="font-size: 20px; font-weight: bold;"></div>
+			</div>
+			<div class="brightness" id="brightness">
+				<div>Ánh Sáng (Lux)</div>
+				<div id="bright" style="font-size: 20px; font-weight: bold;"></div>
+			</div>
+			</div>
+			<div style="display: flex;">
+			<div class="chart_sensor">
+				<canvas id="mychart"></canvas>
+			</div>
+				<div class="action_button">
+					<div
+						style="
+							border: 2px solid black;
+							padding: 10px;
+							margin: 30px;
+							text-align: center;
+							font-size: 25px;
+							font-weight: bold;
+							background-color: rgb(210, 218, 110);
+							border-radius: 10px;
+						"
+					>
+						Điều Khiển
+					</div>
+					<div class="action_led">
+					<div class="led_main">
+						<div style="font-size: 25px; font-weight: bold">Đèn 1</div>
+						<img id="led1IMG" src="images/led_off.png" style="height: 95px" />
+						<button class="toggle-btn" id="led1" onclick="buttonONOFF('led1')"> OFF </button>
+					</div>
+					<span style="width: 2px; height: 100%; background-color:black;"></span>
+					<div class="led_main">
+						<div style="font-size: 25px; font-weight: bold">Đèn 2</div>
+						<img id="led2IMG" src="images/led_off.png" style="height: 95px" />
+						<button class="toggle-btn" id="led2" onclick="buttonONOFF('led2')"> OFF </button>
+					</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <!-- Tab Introduction -->
+    <div class="introduce_tab">
+      	<h1 class="myname">IoT hè 2025</h1>
+      	<h3>Hoàng Đức Minh</h3>
+      	<div class="lienhe">
+        	<div class="row_items">
+				<div class="items">
+					<a href="https://www.facebook.com/">
+						<div>
+							<img src="images/facebook.png" alt="" style="width: 41px;">
+							<div>Facebook</div>
+						</div>
+					</a>
+				</div>
+				<div class="items">
+					<a href="https://zalo.me/">
+						<div>
+							<img src="images/zalo.png" alt="" style="width: 41px;">
+							<div>Zalo</div>
+						</div>
+					</a>
+				</div>
+				<div class="items">
+					<a href="https://www.tiktok.com/">
+						<div>
+							<img src="images/tiktok.png" alt="" style="width: 41px;">
+							<div>Tiktok</div>
+						</div>
+					</a>
+				</div>
+				<div class="items">
+					<a href="https://www.instagram.com/">
+						<div>
+							<img src="images/insta.png" alt="" style="max-width: 41px;">
+							<div>Instagram</div>
+						</div>
+					</a>
+				</div>
+        	</div>
+      	</div>
+
+		<h6>
+			- qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn - qua môn -
+		</h>
+    </div>
+
+    <!-- Tab Sensor Log -->
+    <div class="sensor_tab">
+      	<div
+			style="
+				font-size: 28px;
+				text-align: center;
+				margin-bottom: 10px;
+			"
+		>
+			Sensor History
+		</div>
+      	<div class="menu_table">
+			<div class="time_section">
+				<div>Thời gian:</div>
+				<input
+					type="text"
+					id="inputSDTSensor"
+					style="text-align: center; margin: auto;"
+				>
+				-
+				<input
+					type="text"
+					id="inputEDTSensor"
+					style="text-align: center;  margin: auto;"
+				>
+				<button id="btnDTSensor">Tìm</button>
+			</div>
+			<div class="sort_section">
+				<div>Sắp xếp:</div>
+				<select id="selectSensor" style="width: 85px;">
+					<option value="id">id</option>
+					<option value="device_id">device</option>
+					<option value="humidity">humidity</option>
+					<option value="temperature">temperature</option>
+					<option value="light">light</option>
+					<option value="time">time</option>
+				</select>
+				<button id="btnSUSensor">Tăng</button>
+				<button id="btnSDSensor">Giảm</button>
+			</div>
+			<div class="search_section">
+				<div>Tìm kiếm:</div>
+					<select id="selectSearch" style="width: 85px;">
+						<option value="id">id</option>
+						<option value="device_id">device</option>
+						<option value="humidity">humidity</option>
+						<option value="temperature">temperature</option>
+						<option value="light">light</option>
+						<option value="time">time</option>
+					</select>
+					<input id="inputSSensor" type="text">
+					<button id="btnSSensor">Tìm</button>
+			</div>
+      </div>
+
+		<div class="table_container">
+			<table id="sensor_table" style="width:100%">
+				<thead>
+					<tr>
+						<th class="item" style="width: 6%;">id</th>
+						<th class="item" style="width: 17%;">device</th>
+						<th class="item" style="width: 17%;">humidity</th>
+						<th class="item" style="width: 17%;">temperature</th>
+						<th class="item" style="width: 17%;">light</th>
+						<th class="item">time</th>
+					</tr>
+				</thead>
+				<tbody> </tbody>
+			</table>
+		</div>
+
+		<div class="page_change">
+			<button id="btnBSensor"> back</button>
+			<select id="pageSensor"> </select>
+			<button id="btnNSensor"> next</button>
+		</div>
+    </div>
+
+    <!-- Tab Action History -->
+	<div class="action_tab">
+		<div
+			style="
+				font-size: 28px;
+				text-align: center;
+				margin-bottom: 10px;
+			"
+		>
+			Action History
+		</div>
+		<div class="menu_table">
+			<div class="time_section">
+			<div>Thời gian:</div>
+				<input type="text" id="inputSDTAction" style="text-align: center; margin: auto;">
+				-
+				<input type="text" id="inputEDTAction" style="text-align: center;  margin: auto;">
+				<button id="btnDTAction">Tìm</button>
+			</div>
+		</div>
+		<div class="table_container">
+			<table id="action_table" style="width:100%">
+				<thead>
+					<tr>
+						<th class="item" style="width: 6%;">id</th>
+						<th class="item" style="width: 25%;">device</th>
+						<th class="item" style="width: 25%;">status</th>
+						<th class="item">time</th>
+					</tr>
+				</thead>
+				<tbody> </tbody>
+			</table>
+		</div>
+		<div class="page_change">
+			<button id="btnBAction"> back</button>
+			<select id="pageAction"></select>
+			<button id="btnNAction"> next</button>
+		</div>
+		</div>
+	</div>
+  	<script src="script.js"></script>
+</body>
+
+</html>
